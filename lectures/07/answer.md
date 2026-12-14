@@ -4,23 +4,30 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
-- STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
+- STEP 3 の plan の最後の行：初回 plan の出力は端末に残っていません。保存されていた `day7.tfplan` は apply 後のもので、変更数 0 でした。apply 後の state には managed resource が 36 個あります。
+- STEP 3 の `aws_lambda_function.chat`：初回 plan の `will be created` ブロックは再取得できませんでした。apply 後の state で確認した設定は次のとおりです。
 
 ```text
-
+function_name = "simplechat-chat"
+handler       = "index.lambda_handler"
+runtime       = "python3.14"
+memory_size   = 128
+timeout       = 30
+MODEL_ID      = "us.amazon.nova-lite-v1:0"
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
-- STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+- STEP 4 の apply の最後の行：`Apply complete! Resources: 36 added, 0 changed, 0 destroyed.`
+- STEP 4 の `cloudfront_distribution_id`：`E11ENNVBGF0XWE`
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：`HTTP 401 Unauthorized`
+- STEP 5 の Lambda のログ（Bedrock応答本文は省略）：
 
 ```text
-
+2026-12-14T05:26:48.046000+00:00 Using model: us.amazon.nova-lite-v1:0
+2026-12-14T05:26:50.513000+00:00 Bedrock response: stopReason=end_turn, usage={inputTokens: 6, outputTokens: 285, totalTokens: 291}
+2026-12-14T05:26:50.528000+00:00 REPORT Duration: 4315.97 ms, Billed Duration: 4681 ms, Memory Size: 128 MB, Max Memory Used: 90 MB, Init Duration: 364.67 ms
 ```
 
-- 気づき・疑問：
+- 気づき・疑問：ログインなしの API 呼び出しは 401 となり、認証が必要なことを確認した。Lambda のログから、Bedrock のモデル、トークン使用量、実行時間を確認できた。
 
 ## 宿題
 
@@ -29,7 +36,7 @@
 - どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
 - やったこと：
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
-- AI ツールを使った箇所と、自分で確かめた範囲：
+- AI ツールを使った箇所と、自分で確かめた範囲：Copilot にコマンド結果の整理と演習欄の記録作成を依頼した。AWS CLI の出力、HTTP ステータス、Lambda ログを確認した。
 - 気づき・疑問：
 
 ### 実装 の記録
