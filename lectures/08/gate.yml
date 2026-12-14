@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 15
     env:
       # Actions の secret に登録した API キー。登録していなければ空になり、段階1は走らせない
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINIAPI_KEY }}
       PYDANTIC_AI_NO_BANNER: "1"
     steps:
       - uses: actions/checkout@v6
@@ -35,4 +35,4 @@ jobs:
 
       - name: API キーが未登録のときの知らせ
         if: env.GEMINI_API_KEY == ''
-        run: echo "::warning::GEMINI_API_KEY が Actions の secret に登録されていないので、段階1は走らせていません"
+        run: echo "::warning::GEMINIAPI_KEY が Actions の secret に登録されていないので、段階1は走らせていません"
