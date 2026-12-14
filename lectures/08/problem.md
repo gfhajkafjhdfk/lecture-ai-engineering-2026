@@ -341,7 +341,7 @@ GitHub Actions の設定ファイルを fork に置き、PR を出すと、GitHu
 3. **Actions が使えるかを確かめる**：fork の **Actions** タブを開きます。表示される画面によって、することが違います
    - 「Get started with GitHub Actions」と表示された場合は、問題なく Actions が動作します。特に対応は必要ありません。この画面のボタンは押さずに、次へ進みます（「set up a workflow yourself」を押すと、main に別の設定ファイルができてしまいます）
    - 「Workflows aren't being run on this forked repository」と表示された場合は、**I understand my workflows, go ahead and enable them** を押します
-4. **API キーを登録する**：fork の **Settings → Secrets and variables → Actions → New repository secret** で、名前を `GEMINI_API_KEY`、値を第1回で発行したキーにして登録します。Codespaces の secret とは別に登録が必要です。登録しない場合は、段階0だけが走ります
+4. **API キーを登録する**：fork の **Settings → Secrets and variables → Actions → New repository secret** で、名前を `GEMINIAPI_KEY`、値を第1回で発行したキーにして登録します。Codespaces の secret とは別に登録が必要です。登録しない場合は、段階0だけが走ります
 5. **落ちる変更の PR を出す**：Codespaces で、`lec08` から新しいブランチを作り、STEP 2 と同じ 1 行を消して push します
 
 ```bash
